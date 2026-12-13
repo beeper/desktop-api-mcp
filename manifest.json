@@ -1,40 +1,118 @@
 {
-  "dxt_version": "0.1",
+  "manifest_version": "0.3",
   "name": "@beeper/mcp-remote",
   "display_name": "Beeper Desktop",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Beeper Desktop gives Claude access to all your messages and chats across 10+ chat networks. Requires Beeper Desktop to be installed and running on the same device.",
   "author": {
     "name": "Beeper",
     "email": "help@beeper.com",
-    "url": "https://www.beeper.com"
+    "url": "https://github.com/beeper"
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/beeper/mcp-remote"
+    "url": "https://github.com/beeper/desktop-api-mcp"
   },
   "homepage": "https://www.beeper.com/mcp",
   "documentation": "https://developers.beeper.com/desktop-api/mcp",
+  "support": "https://github.com/beeper/desktop-api-mcp/issues",
   "icon": "icon.png",
   "server": {
     "type": "node",
     "entry_point": "proxy.js",
     "mcp_config": {
       "command": "node",
-      "args": ["${__dirname}/proxy.js", "${user_config.beeper_desktop_base_url}/v0/mcp", "--client", "claude-desktop", "--debug"],
+      "args": ["${__dirname}/proxy.js", "${user_config.beeper_desktop_base_url}/v0/mcp", "--client", "claude-desktop"],
       "env": {
+        "BEEPER_DESKTOP_BASE_URL": "${user_config.beeper_desktop_base_url}",
         "MCP_REMOTE_CONFIG_DIR": "${__dirname}/.mcp-auth",
         "HOME": "${HOME}"
       }
     }
   },
+  "tools": [
+    {
+      "name": "focus_app",
+      "description": "Focus Beeper Desktop and optionally open a chat or message, or pre-fill a draft."
+    },
+    {
+      "name": "search",
+      "description": "Search chats, group participants and messages in one call."
+    },
+    {
+      "name": "get_accounts",
+      "description": "List the chat accounts connected in Beeper Desktop."
+    },
+    {
+      "name": "get_chat",
+      "description": "Get a chat's details, participants and last activity."
+    },
+    {
+      "name": "archive_chat",
+      "description": "Archive or unarchive a chat."
+    },
+    {
+      "name": "search_chats",
+      "description": "Search chats by title, network or participants."
+    },
+    {
+      "name": "set_chat_reminder",
+      "description": "Set a reminder for a chat at a specific time."
+    },
+    {
+      "name": "clear_chat_reminder",
+      "description": "Clear a chat reminder."
+    },
+    {
+      "name": "list_messages",
+      "description": "List messages in a chat, with pagination."
+    },
+    {
+      "name": "search_messages",
+      "description": "Search messages across chats by words and filters."
+    },
+    {
+      "name": "send_message",
+      "description": "Send a message, reply or attachment to a chat."
+    },
+    {
+      "name": "edit_message",
+      "description": "Edit the text of a message you sent."
+    },
+    {
+      "name": "delete_message",
+      "description": "Delete (unsend) a message."
+    },
+    {
+      "name": "react",
+      "description": "Add or remove a reaction on a message."
+    },
+    {
+      "name": "start_chat",
+      "description": "Open a direct chat with someone, reusing an existing one."
+    },
+    {
+      "name": "search_contacts",
+      "description": "Find people on an account, including ones you haven't chatted with."
+    },
+    {
+      "name": "download_attachment",
+      "description": "Download a message attachment to this computer."
+    },
+    {
+      "name": "upload_file",
+      "description": "Upload a small file to send with send_message."
+    }
+  ],
   "tools_generated": true,
-  "keywords": ["beeper", "messages", "chat", "messages", "send", "read", "unread", "history", "communication", "automation"],
+  "keywords": ["beeper", "messages", "chat", "send", "read", "unread", "history", "communication", "automation"],
+  "license": "MIT",
+  "privacy_policies": ["https://www.beeper.com/privacy"],
   "compatibility": {
     "claude_desktop": ">=0.10.0",
     "platforms": ["darwin", "win32", "linux"],
     "runtimes": {
-      "node": ">=18.0.0"
+      "node": ">=20.18.1"
     }
   },
   "user_config": {
