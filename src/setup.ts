@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto'
 import os from 'node:os'
 import path from 'node:path'
+import { setTimeout as sleep } from 'node:timers/promises'
 
 const clients = new Map([
   ['claude-desktop', { name: 'Claude Desktop', returnTo: 'claude://' }],
@@ -49,9 +50,25 @@ setInterval(() => {
   }
 }, 1000).unref()
 
-if (args[0].startsWith(`${baseUrl}/`))
-  await fetch(`${baseUrl}/v1/info`, { signal: AbortSignal.timeout(1000) }).catch((error: Error) => {
-    if (error.name === 'TimeoutError') return
-    console.error("Beeper Desktop isn't running, or its Desktop API is turned off (Beeper Desktop > Settings > Integrations).")
+if (args[0].startsWith(`${baseUrl}/`)) {
+  const loopback = ['127.0.0.1', 'localhost', '[::1]'].includes(new URL(baseUrl).hostname)
+  const deadline = Date.now() + 10_000
+  for (;;) {
+    const error = await fetch(`${baseUrl}/v1/info`, { signal: AbortSignal.timeout(1000) }).then(
+      () => undefined,
+      (error: Error & { cause?: { code?: string; message?: string } }) => error,
+    )
+    if (!error || error.name === 'TimeoutError') break
+    const refused = loopback && error.cause?.code === 'ECONNREFUSED'
+    if (refused && Date.now() < deadline) {
+      await sleep(500)
+      continue
+    }
+    console.error(
+      refused
+        ? "Beeper Desktop isn't running, or its Desktop API is turned off (Beeper Desktop > Settings > Integrations)."
+        : `Can't reach Beeper Desktop at ${baseUrl}: ${error.cause?.message ?? error.message}`,
+    )
     process.exit(1)
-  })
+  }
+}
