@@ -41,24 +41,18 @@ process.argv = [
   JSON.stringify(metadata),
 ]
 
-const quit = () => process.exit(0)
 const parent = process.ppid
 setInterval(() => {
   try {
     process.kill(parent, 0)
   } catch {
-    quit()
+    process.exit(0)
   }
 }, 1000).unref()
 
 if (args[0].startsWith(`${baseUrl}/`)) {
   const loopback = ['127.0.0.1', 'localhost', '[::1]'].includes(new URL(baseUrl).hostname)
   const deadline = Date.now() + 10_000
-  const held: Buffer[] = []
-  const hold = () => {
-    for (let chunk; (chunk = process.stdin.read()) !== null;) held.push(chunk)
-  }
-  process.stdin.on('readable', hold).once('end', quit)
   for (;;) {
     const error = await fetch(`${baseUrl}/v1/info`, { signal: AbortSignal.timeout(1000) }).then(
       () => undefined,
@@ -77,6 +71,4 @@ if (args[0].startsWith(`${baseUrl}/`)) {
     )
     process.exit(1)
   }
-  process.stdin.off('readable', hold).off('end', quit)
-  if (held.length) process.stdin.unshift(Buffer.concat(held))
 }
