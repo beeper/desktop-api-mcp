@@ -8,7 +8,7 @@ It is a thin layer over the upstream [`mcp-remote`](https://github.com/punkpeye/
 
 1. In Beeper Desktop, open Settings > Integrations and turn on Allow connections.
 2. Download `BeeperDesktop.mcpb` from the [latest release](https://github.com/beeper/desktop-api-mcp/releases/latest) and double-click it. Claude Desktop opens it; click Install.
-3. The first time Claude uses a Beeper tool, Beeper Desktop asks you to approve the connection. Approve it once; the sign-in is kept across extension updates.
+3. The first time Claude uses a Beeper tool, Beeper Desktop asks you to approve the connection. Approve it once; from 0.1.3 on, the sign-in is kept across extension updates. Updating from 0.1.2 asks once more, and you can remove the older Claude Desktop entry under Approved connections.
 
 ## Usage
 

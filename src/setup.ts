@@ -51,10 +51,15 @@ setInterval(() => {
 }, 1000).unref()
 
 if (args[0].startsWith(`${baseUrl}/`)) {
-  const loopback = ['127.0.0.1', 'localhost', '[::1]'].includes(new URL(baseUrl).hostname)
+  const url = new URL(baseUrl)
+  if (url.username || url.password) {
+    console.error("The Beeper Desktop base URL can't include a username or password.")
+    process.exit(1)
+  }
+  const loopback = ['127.0.0.1', 'localhost', '[::1]'].includes(url.hostname)
   const deadline = Date.now() + 10_000
   for (;;) {
-    const error = await fetch(`${baseUrl}/v1/info`, { signal: AbortSignal.timeout(1000) }).then(
+    const error = await fetch(`${baseUrl}/v1/info`, { signal: AbortSignal.timeout(3000) }).then(
       () => undefined,
       (error: Error & { cause?: { code?: string; message?: string } }) => error,
     )
@@ -67,7 +72,7 @@ if (args[0].startsWith(`${baseUrl}/`)) {
     console.error(
       refused
         ? "Beeper Desktop isn't running, or its Desktop API is turned off (Beeper Desktop > Settings > Integrations)."
-        : `Can't reach Beeper Desktop at ${baseUrl}: ${(error.cause?.message ?? error.message).trim()}`,
+        : `Can't reach Beeper Desktop at ${url.origin}: ${(error.cause?.message ?? error.message).trim()}`,
     )
     process.exit(1)
   }
