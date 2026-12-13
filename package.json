@@ -1,6 +1,6 @@
 {
   "name": "@beeper/mcp-remote",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Beeper Desktop's MCP server for stdio clients, packaged as the Claude Desktop extension",
   "keywords": [
     "mcp",
@@ -12,7 +12,7 @@
   "author": "Beeper <support@beeper.com>",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/beeper/mcp-remote.git"
+    "url": "git+https://github.com/beeper/desktop-api-mcp.git"
   },
   "homepage": "https://www.beeper.com/mcp",
   "documentation": "https://developers.beeper.com/desktop-api/mcp",
@@ -42,7 +42,7 @@
     "@anthropic-ai/mcpb": "2.1.2",
     "@types/node": "^22.20.7",
     "bun": "^1.4.5",
-    "mcp-remote": "0.18.0",
+    "mcp-remote": "0.18.3",
     "prettier": "^3.10.2",
     "rimraf": "6.1.4",
     "typescript": "^7.0.2"

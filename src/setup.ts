@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto'
 import os from 'node:os'
 import path from 'node:path'
+import { setTimeout as sleep } from 'node:timers/promises'
 
 const clients = new Map([
   ['claude-desktop', { name: 'Claude Desktop', returnTo: 'claude://' }],
@@ -10,7 +11,8 @@ export const baseUrl = (process.env.BEEPER_DESKTOP_BASE_URL || 'http://127.0.0.1
 
 const args = process.argv.slice(2)
 const clientIndex = args.indexOf('--client')
-const client = clients.get(clientIndex === -1 ? '' : (args.splice(clientIndex, 2)[1] ?? ''))
+const clientId = clientIndex === -1 ? '' : (args.splice(clientIndex, 2)[1] ?? '')
+const client = clients.get(clientId)
 export const returnTo = client?.returnTo
 if (!/^https?:\/\//.test(args[0] ?? '')) args.unshift(`${baseUrl}/v0/mcp`)
 
@@ -25,11 +27,11 @@ if (!/^\d+$/.test(args[1] ?? '')) {
 
 const metadata = {
   client_name: client?.name ?? 'Unknown MCP Client',
-  client_uri: 'https://github.com/beeper/mcp-remote',
+  client_uri: 'https://github.com/beeper/desktop-api-mcp',
   scope: 'read write',
 }
 
-process.env.MCP_REMOTE_CONFIG_DIR ||= path.join(os.homedir(), '.beeper-mcp-auth')
+process.env.MCP_REMOTE_CONFIG_DIR ||= path.join(os.homedir(), '.beeper-mcp-auth', client ? clientId : '')
 process.argv = [
   ...process.argv.slice(0, 2),
   ...args,
@@ -47,3 +49,31 @@ setInterval(() => {
     process.exit(0)
   }
 }, 1000).unref()
+
+if (args[0].startsWith(`${baseUrl}/`)) {
+  const url = new URL(baseUrl)
+  if (url.username || url.password) {
+    console.error("The Beeper Desktop base URL can't include a username or password.")
+    process.exit(1)
+  }
+  const loopback = ['127.0.0.1', 'localhost', '[::1]'].includes(url.hostname)
+  const deadline = Date.now() + 10_000
+  for (;;) {
+    const error = await fetch(`${baseUrl}/v1/info`, { signal: AbortSignal.timeout(3000) }).then(
+      () => undefined,
+      (error: Error & { cause?: { code?: string; message?: string } }) => error,
+    )
+    if (!error || error.name === 'TimeoutError') break
+    const refused = loopback && error.cause?.code === 'ECONNREFUSED'
+    if (refused && Date.now() < deadline) {
+      await sleep(500)
+      continue
+    }
+    console.error(
+      refused
+        ? "Beeper Desktop isn't running, or its Desktop API is turned off (Beeper Desktop > Settings > Integrations)."
+        : `Can't reach Beeper Desktop at ${url.origin}: ${(error.cause?.message ?? error.message).trim()}`,
+    )
+    process.exit(1)
+  }
+}

@@ -596,7 +596,7 @@ etag@~1.8.1:
   resolved "https://registry.yarnpkg.com/etag/-/etag-1.8.1.tgz#41ae2eeb65efa62268aebfea83ac7d79299b0887"
   integrity sha512-aIL5Fx7mawVa300al2BnEE4iNvo1qETxLrPI/o05L7z6go7fCw1J6EQmbK4FmJ2AS7kgVF/KEZWufBfdClMcPg==
 
-express@^4.21.2:
+express@^4.22.3:
   version "4.22.3"
   resolved "https://registry.yarnpkg.com/express/-/express-4.22.3.tgz#e8f898d3c17582b1e311dd2c5cd6d8deff84724b"
   integrity sha512-Bdcs4+3qlpVlx2NRn6fgX2Ue2/gGRaPeawebgclM0ERSCqDpA+owF1fdPwjJUTAJWMTuAaxjDf+hzb0/4eKvvw==
@@ -832,15 +832,15 @@ math-intrinsics@^1.1.0:
   resolved "https://registry.yarnpkg.com/math-intrinsics/-/math-intrinsics-1.1.0.tgz#a0dd74be81e2aa5c2f27e65ce283605ee4e2b7f9"
   integrity sha512-/IXtbwEk5HTPyEwyKX6hGkYXxM9nbj64B+ilVJnC/R6B0pH5G4V3b0pVbL7DBj4tkhBAppbQUlf6F6Xl9LHu1g==
 
-mcp-remote@0.18.0:
-  version "0.18.0"
-  resolved "https://registry.yarnpkg.com/mcp-remote/-/mcp-remote-0.18.0.tgz#ad2d137e244d763447a4325c8faa722b898ede1f"
-  integrity sha512-wb3/052DM/ANwsIIvEvAg5SFSm62WA0LxOcSeVAc1nIRT1WCPEdE9dq70Lku4uJ92prTjdMajiSJwVLErWaVZg==
+mcp-remote@0.18.3:
+  version "0.18.3"
+  resolved "https://registry.yarnpkg.com/mcp-remote/-/mcp-remote-0.18.3.tgz#c829c19e39aecd5a65e80a5b7dfbefab8fe88928"
+  integrity sha512-N1aGFmztrNtPHbjXvfSSYk5yZjwkNYX2fedKw+4mVIXkSb+Nz1flzxf2zzDQWu0cCjN4xX8/UrZFcpM/cADXRQ==
   dependencies:
-    express "^4.21.2"
+    express "^4.22.3"
     open "^10.1.0"
     strict-url-sanitise "^0.0.1"
-    undici "^7.12.0"
+    undici "^7.30.1"
 
 media-typer@0.3.0:
   version "0.3.0"
@@ -1185,7 +1185,7 @@ undici-types@~8.9.0:
   resolved "https://registry.yarnpkg.com/undici-types/-/undici-types-8.9.0.tgz#e240d97c8b5d85e5347ce73d25865c7906c1ec9f"
   integrity sha512-KTDyRTYX8sWmKXAikPHHSyc63CRPETMctyjKFupcC6OBLXT3xsN0e9aF7m+mIXutFWpUXuedtowG7iLOzp0kQg==
 
-undici@^7.12.0:
+undici@^7.30.1:
   version "7.30.5"
   resolved "https://registry.yarnpkg.com/undici/-/undici-7.30.5.tgz#5630498632aa706a0705e650f5cd704020a4b217"
   integrity sha512-i3Q7zyqV+qOwVSWUtILr0mXTQt0oUevFobbyCKiQ2MZKgYufbel4+RtdTcfvFt89g0kIaLkTzuYsNZNrUNnwHA==
