@@ -10,7 +10,8 @@ export const baseUrl = (process.env.BEEPER_DESKTOP_BASE_URL || 'http://127.0.0.1
 
 const args = process.argv.slice(2)
 const clientIndex = args.indexOf('--client')
-const client = clients.get(clientIndex === -1 ? '' : (args.splice(clientIndex, 2)[1] ?? ''))
+const clientId = clientIndex === -1 ? '' : (args.splice(clientIndex, 2)[1] ?? '')
+const client = clients.get(clientId)
 export const returnTo = client?.returnTo
 if (!/^https?:\/\//.test(args[0] ?? '')) args.unshift(`${baseUrl}/v0/mcp`)
 
@@ -25,11 +26,11 @@ if (!/^\d+$/.test(args[1] ?? '')) {
 
 const metadata = {
   client_name: client?.name ?? 'Unknown MCP Client',
-  client_uri: 'https://github.com/beeper/mcp-remote',
+  client_uri: 'https://github.com/beeper/desktop-api-mcp',
   scope: 'read write',
 }
 
-process.env.MCP_REMOTE_CONFIG_DIR ||= path.join(os.homedir(), '.beeper-mcp-auth')
+process.env.MCP_REMOTE_CONFIG_DIR ||= path.join(os.homedir(), '.beeper-mcp-auth', client ? clientId : '')
 process.argv = [
   ...process.argv.slice(0, 2),
   ...args,
@@ -47,3 +48,10 @@ setInterval(() => {
     process.exit(0)
   }
 }, 1000).unref()
+
+if (args[0].startsWith(`${baseUrl}/`))
+  await fetch(`${baseUrl}/v1/info`, { signal: AbortSignal.timeout(1000) }).catch((error: Error) => {
+    if (error.name === 'TimeoutError') return
+    console.error("Beeper Desktop isn't running, or its Desktop API is turned off (Beeper Desktop > Settings > Integrations).")
+    process.exit(1)
+  })
