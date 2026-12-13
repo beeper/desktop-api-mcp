@@ -32,7 +32,7 @@ jobs:
       - name: Typecheck and format check
         run: yarn run check
 
-      - name: Build (bundles + DXT)
+      - name: Build (bundles + MCPB)
         run: yarn run build
 
       - name: Upload build artifacts

@@ -32,7 +32,7 @@
     "registry": "https://registry.npmjs.org/"
   },
   "scripts": {
-    "prebuild": "rimraf dist dist-mcpb BeeperDesktop.mcpb",
+    "prebuild": "rimraf dist dist-mcpb BeeperDesktop.mcpb BeeperDesktop.dxt",
     "build": "bun build.ts",
     "postbuild": "node build-mcpb.js && mcpb pack dist-mcpb BeeperDesktop.mcpb",
     "check": "prettier --check . && tsc",

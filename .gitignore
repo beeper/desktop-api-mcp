@@ -3,4 +3,5 @@ node_modules
 dist
 dist-mcpb
 BeeperDesktop.mcpb
+BeeperDesktop.dxt
 .claude/settings.local.json
