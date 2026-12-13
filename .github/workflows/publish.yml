@@ -49,12 +49,12 @@ jobs:
       - name: Build package
         run: yarn run build
 
-      - name: Upload DXT to GitHub Release
+      - name: Upload MCPB to GitHub Release
         if: github.event_name == 'release'
         uses: softprops/action-gh-release@v2
         with:
           files: |
-            BeeperDesktop.dxt
+            BeeperDesktop.mcpb
           fail_on_unmatched_files: true
 
       - name: Publish to npm

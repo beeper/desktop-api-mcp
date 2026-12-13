@@ -1,6 +1,6 @@
 # `@beeper/mcp-remote`
 
-Beeper Desktop's MCP server speaks Streamable HTTP with OAuth. Claude Desktop and other clients that only launch local stdio servers reach it through this package, which is also what the Beeper Desktop extension (`BeeperDesktop.dxt`) runs.
+Beeper Desktop's MCP server speaks Streamable HTTP with OAuth. Claude Desktop and other clients that only launch local stdio servers reach it through this package, which is also what the Beeper Desktop extension (`BeeperDesktop.mcpb`) runs.
 
 It is a thin layer over the upstream [`mcp-remote`](https://github.com/geelen/mcp-remote) proxy, bundled at build time. `src/setup.ts` fills in the Beeper defaults and exits the moment the client that launched it is gone, so a stuck sign-in cannot leave a proxy behind holding the OAuth callback port; `src/proxy.ts` then runs upstream in the same process. `src/authorize.ts` replaces upstream's browser opener: Beeper's sign-in is completed over loopback, so the only thing the user sees is Beeper's own approval dialog, and afterwards the client is brought back to the front.
 
@@ -28,4 +28,4 @@ Bump `mcp-remote` in `devDependencies` and rebuild. Nothing else in this repo tr
 
 ## Building
 
-`yarn build` produces `dist/proxy.js` and `BeeperDesktop.dxt`.
+`yarn build` produces `dist/proxy.js` and `BeeperDesktop.mcpb`.

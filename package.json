@@ -1,6 +1,6 @@
 {
   "name": "@beeper/mcp-remote",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Beeper Desktop's MCP server for stdio clients, packaged as the Claude Desktop extension",
   "keywords": [
     "mcp",
@@ -32,9 +32,9 @@
     "registry": "https://registry.npmjs.org/"
   },
   "scripts": {
-    "prebuild": "rimraf dist dist-mcpb BeeperDesktop.dxt",
+    "prebuild": "rimraf dist dist-mcpb BeeperDesktop.mcpb",
     "build": "bun build.ts",
-    "postbuild": "node build-mcpb.js && mcpb pack dist-mcpb BeeperDesktop.dxt",
+    "postbuild": "node build-mcpb.js && mcpb pack dist-mcpb BeeperDesktop.mcpb",
     "check": "prettier --check . && tsc",
     "lint-fix": "prettier --check . --write"
   },

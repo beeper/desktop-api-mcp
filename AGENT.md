@@ -2,7 +2,7 @@
 
 ## Commands
 
-- **Build**: `yarn build` (bundles `dist/proxy.js`, then packs `BeeperDesktop.dxt`)
+- **Build**: `yarn build` (bundles `dist/proxy.js`, then packs `BeeperDesktop.mcpb`)
 - **Check**: `yarn check` (prettier and tsc)
 - **Format**: `yarn lint-fix`
 

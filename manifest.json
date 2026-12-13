@@ -2,12 +2,12 @@
   "dxt_version": "0.1",
   "name": "@beeper/mcp-remote",
   "display_name": "Beeper Desktop",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Beeper Desktop gives Claude access to all your messages and chats across 10+ chat networks. Requires Beeper Desktop to be installed and running on the same device.",
   "author": {
     "name": "Beeper",
     "email": "help@beeper.com",
-    "url": "https://www.beeper.com"
+    "url": "https://github.com/beeper"
   },
   "repository": {
     "type": "git",
@@ -21,7 +21,7 @@
     "entry_point": "proxy.js",
     "mcp_config": {
       "command": "node",
-      "args": ["${__dirname}/proxy.js", "${user_config.beeper_desktop_base_url}/v0/mcp", "--client", "claude-desktop", "--debug"],
+      "args": ["${__dirname}/proxy.js", "${user_config.beeper_desktop_base_url}/v0/mcp", "--client", "claude-desktop"],
       "env": {
         "MCP_REMOTE_CONFIG_DIR": "${__dirname}/.mcp-auth",
         "HOME": "${HOME}"

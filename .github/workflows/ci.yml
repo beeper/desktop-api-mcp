@@ -41,6 +41,6 @@ jobs:
           name: beeper-mcp-remote-build
           if-no-files-found: error
           path: |
-            BeeperDesktop.dxt
+            BeeperDesktop.mcpb
             dist/**
             dist-mcpb/**
