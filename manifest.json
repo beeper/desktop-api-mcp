@@ -83,8 +83,12 @@
       "description": "Delete (unsend) a message."
     },
     {
-      "name": "react",
-      "description": "Add or remove a reaction on a message."
+      "name": "add_message_reaction",
+      "description": "Add a reaction to a message."
+    },
+    {
+      "name": "remove_message_reaction",
+      "description": "Remove your own reaction from a message."
     },
     {
       "name": "start_chat",
