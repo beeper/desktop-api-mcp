@@ -43,16 +43,36 @@
       "description": "List the chat accounts connected in Beeper Desktop."
     },
     {
+      "name": "list_account_contacts",
+      "description": "List merged contacts for a specific account with pagination."
+    },
+    {
       "name": "get_chat",
-      "description": "Get a chat's details, participants and last activity."
+      "description": "Get a chat's details, participants, capabilities and last activity."
+    },
+    {
+      "name": "list_chats",
+      "description": "List chats sorted by recent activity, with last-message previews."
     },
     {
       "name": "archive_chat",
       "description": "Archive or unarchive a chat."
     },
     {
+      "name": "mark_chat_read",
+      "description": "Mark a chat as read, optionally through a specific message."
+    },
+    {
+      "name": "mark_chat_unread",
+      "description": "Mark a chat as unread."
+    },
+    {
+      "name": "update_chat",
+      "description": "Update personal chat state: mute, pin, or low priority."
+    },
+    {
       "name": "search_chats",
-      "description": "Search chats by title, network or participants."
+      "description": "Search chats by title, network, label, or participants."
     },
     {
       "name": "set_chat_reminder",
@@ -61,6 +81,14 @@
     {
       "name": "clear_chat_reminder",
       "description": "Clear a chat reminder."
+    },
+    {
+      "name": "list_labels",
+      "description": "List the labels created for organizing chats."
+    },
+    {
+      "name": "get_message",
+      "description": "Retrieve a single message with full text, attachments, and reactions."
     },
     {
       "name": "list_messages",
