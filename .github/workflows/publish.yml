@@ -18,7 +18,7 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version: 24
           cache: yarn
 
       - name: Enable Corepack (Yarn)
@@ -53,8 +53,4 @@ jobs:
           fail_on_unmatched_files: true
 
       - name: Publish to npm
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
-        run: |
-          npm config set //registry.npmjs.org/:_authToken "$NODE_AUTH_TOKEN"
-          npm publish --access public --provenance
+        run: npm publish --access public --provenance --registry=https://registry.npmjs.org
