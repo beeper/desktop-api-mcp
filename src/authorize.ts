@@ -27,9 +27,10 @@ const authorizeInApp = async (url: URL) => {
         ...(q.get('resource') && { resource: q.get('resource') }),
       }),
     })
-    const data = (await res.json()) as { code?: string; error?: string | { message?: string } }
+    const data = (await res.json()) as { code?: string; iss?: string; error?: string | { message?: string } }
     if (data.code) callback.searchParams.set('code', data.code)
     else callback.searchParams.set('error', typeof data.error === 'string' ? data.error : 'access_denied')
+    if (data.iss) callback.searchParams.set('iss', data.iss)
   } catch {
     callback.searchParams.set('error', 'server_error')
   }
